@@ -1,0 +1,368 @@
+/* ================================
+   გლობალური ფერის ცვლადები
+   ================================ */
+:root {
+    --bg: #0b0e14;          /* მთავარი ფონის ფერი */
+    --detail-bg: #050505;   /* დეტალური გვერდის ფონი */
+    --primary: #0066ff;     /* აქცენტური (ძირითადი) ფერი */
+    --card: #12141c;        /* ბარათების ფონი */
+    --text: #ffffff;       /* ძირითადი ტექსტის ფერი */
+    --border: #222222;     /* ჩარჩოების ფერი */
+    --gray: #888888;       /* მეორეხარისხოვანი ტექსტი */
+}
+
+/* ================================
+   მთლიანი გვერდის სტილი
+   ================================ */
+body {
+    background: var(--bg);     /* გვერდის ფონი */
+    color: var(--text);        /* ტექსტის ფერი */
+    overflow-x: hidden;        /* ჰორიზონტალური სქროლის გათიშვა */
+    scroll-behavior: smooth;   /* გლუვი სქროლი */
+}
+
+/* ================================
+   Navbar (ზედა მენიუ)
+   ================================ */
+.navbar {
+    display: flex;                     /* ელემენტების ერთ ხაზზე განლაგება */
+    justify-content: space-between;    /* სივრცის განაწილება */
+    align-items: center;               /* ვერტიკალური ცენტრი */
+    padding: 15px 5%;
+    background: rgba(0, 0, 0, 0.95);    /* ნახევრად გამჭვირვალე ფონი */
+    border-bottom: 1px solid var(--border);
+    position: sticky;                  /* სქროლის დროს ფიქსირებული */
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);       /* ფონის დაბლარი */
+}
+
+/* ლოგოს სტილი */
+.logo {
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* ლოგოს აქცენტური ნაწილი */
+.logo span {
+    color: var(--primary);
+}
+
+/* ძებნის ველის კონტეინერი */
+.search-wrapper {
+    position: relative;
+    width: 350px;
+}
+
+/* ძებნის input */
+#search-input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid #333;
+    background: #000;
+    color: #fff;
+    outline: none;
+}
+
+/* ================================
+   Grid სისტემა
+   ================================ */
+.container {
+    padding: 40px 5%;
+    max-width: 1300px;
+    margin: auto;
+    min-height: 80vh;
+}
+
+/* ბარათების განლაგება */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* ================================
+   Card (ბარათი)
+   ================================ */
+.card {
+    background: var(--card);
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: 0.4s;
+    position: relative;
+}
+
+/* ბარათზე hover ეფექტი */
+.card:hover {
+    border-color: var(--primary);
+    transform: translateY(-10px);
+}
+
+/* ბარათის სურათი */
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* ბარათზე ფასის ჩვენება */
+.card-price {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--primary);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* ბარათის ტექსტური ნაწილი */
+.card-content {
+    padding: 20px;
+}
+
+/* კატეგორიის/ტეგის ტექსტი */
+.card-content .movie-tag {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+/* ბარათის სათაური */
+.card-content h3 {
+    font-size: 1.3rem;
+    margin: 5px 0;
+}
+
+/* მოკლე აღწერა */
+.card-content .quick-spec {
+    color: var(--gray);
+    font-size: 0.85rem;
+}
+
+/* ================================
+   Detail Page
+   ================================ */
+
+/* ელემენტის დამალვა */
+.hidden {
+    display: none !important;
+}
+
+/* დეტალური გვერდის კონტეინერი */
+.detail-page {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+    animation: slideUp 0.5s ease;
+}
+
+/* გამოჩენის ანიმაცია */
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* სურათის მხარე */
+.detail-img-side {
+    flex: 1;
+    min-width: 350px;
+}
+
+/* დეტალური სურათი */
+.detail-img {
+    width: 100%;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+/* ინფორმაციის მხარე */
+.detail-info-side {
+    flex: 1.2;
+    min-width: 350px;
+}
+
+/* დიდი ფასი */
+.price-hero {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+/* გრძელი აღწერა */
+.desc-long {
+    line-height: 1.8;
+    color: #ddd;
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+}
+
+/* სპეციფიკაციების სათაური */
+.specs-section-title {
+    font-weight: 800;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--primary);
+    display: inline-block;
+}
+
+/* სპეციფიკაციების grid */
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* ერთი სპეციფიკაციის ბლოკი */
+.spec-box {
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #222;
+}
+
+/* სპეციფიკაციის დასახელება */
+.spec-box small {
+    color: var(--gray);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+}
+
+/* სპეციფიკაციის მნიშვნელობა */
+.spec-box b {
+    display: block;
+    font-size: 1rem;
+    margin-top: 5px;
+}
+
+/* აღჭურვილობის სია */
+.equipment-list {
+    background: #0a0a0a;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border: 1px solid #1a1a1a;
+}
+
+/* აღჭურვილობის სათაური */
+.equipment-list h4 {
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+/* აღჭურვილობის ჩამონათვალი */
+.equipment-list ul {
+    list-style: inside circle;
+    color: #ccc;
+    column-count: 2;
+}
+
+/* უკან დაბრუნების ღილაკი */
+.btn-back {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+/* ================================
+   Footer
+   ================================ */
+footer {
+    background: #080808;
+    padding: 60px 5%;
+    border-top: 1px solid var(--border);
+    color: var(--gray);
+}
+
+/* Footer grid */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+/* Footer სექციის სათაური */
+.footer-section h4 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+/* Footer ტექსტი და ლინკები */
+.footer-section p, 
+.footer-section a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 2;
+}
+
+/* Footer ლინკის hover */
+.footer-section a:hover {
+    color: var(--primary);
+}
+
+/* სოციალური აიქონები */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* აიქონის სტილი */
+.social-icons i {
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* აიქონის hover */
+.social-icons i:hover {
+    color: var(--primary);
+}
+
+/* ქვედა ზოლი */
+.bottom-bar {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 0.8rem;
+    border-top: 1px solid #111;
+    padding-top: 20px;
+}
+
+/* ================================
+   Responsive (Media Queries)
+   ================================ */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .detail-img-side, 
+    .detail-info-side {
+        min-width: 100%;
+    }
+}

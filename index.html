@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TOP-CAR | Legend Gallery</title>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="location.reload()">TOP<span>-CAR</span></div>
+        <div class="search-wrapper">
+            <input type="text" id="search-input" placeholder="Search cars or movies...">
+        </div>
+    </nav>
+
+    <div class="container" id="home-view">
+        <div class="grid" id="main-grid">
+            
+            <!-- CARDS (Added Price and Year to info) -->
+            <div class="card" onclick="openDetail(1)" data-search="7">
+                <div class="card-price">$85,000</div>
+                <img src="https://cdn.shopify.com/s/files/1/1020/3561/files/transformer_camaro_01.jpg?11331677751112001434"Bumblebee Camaro Transformers 200 class="card-img">
+                <div class="card-content">
+                    <div class="movie-tag">Transformers</div>
+                    <h3>Bumblebee</h3>
+                    <div class="quick-spec">2007 • 426 HP • V8</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(2)" data-search="Dodge Charger Fast Furious Dom 1970">
+                <div class="card-price">$180,000</div>
+                <img src="https://p.turbosquid.com/ts-thumb/Fj/hHIW2Q/oB/domcharger1/jpg/1744218915/1920x1080/fit_q87/baf1a651240ab49bc025a71794557fbe948e6c37/domcharger1.jpg" class="card-img">
+                <div class="card-content">
+                    <div class="movie-tag">Fast & Furious</div>
+                    <h3>Dodge Charger R/T</h3>
+                    <div class="quick-spec">1970 • 900 HP • Hemi</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(3)" data-search="Ecto-1 Ghostbusters Cadillac 1959">
+                <div class="card-price">$150,000</div>
+                <img src="data:image/jpeg;base64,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">
+                <div class="card-content">
+                    <div class="movie-tag">Ghostbusters</div>
+                    <h3>Ecto-1</h3>
+                    <div class="quick-spec">1959 • V8 • Ambulance</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(4)" data-search="Eleanor Mustang Shelby 1967">
+                <div class="card-price">$1,000,000</div>
+                <img src="https://robbreport.com/wp-content/uploads/2020/11/eleanor01.jpg?w=1000">
+                <div class="card-content">
+                    <div class="movie-tag">Gone in 60 Seconds</div>
+                    <h3>Eleanor GT500</h3>
+                    <div class="quick-spec">1967 • 400 HP • Nitrous</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(5)" data-search="Herbie Love Bug VW Beetle 1963">
+                <div class="card-price">$126,000</div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuycd5GbLAfhN5pRVxGTxYRXxQly4AeR9r-A&s">
+                <div class="card-content">
+                    <div class="movie-tag">The Love Bug</div>
+                    <h3>Herbie</h3>
+                    <div class="quick-spec">1963 • 40 HP • White</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(6)" data-search="V8 Interceptor Mad Max 1973">
+                <div class="card-price">$250,000</div>
+                <img src="https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/driveau/upload/cms/uploads/m37amvlogqrk6ggjfsg7">
+                <div class="card-content">
+                    <div class="movie-tag">Mad Max</div>
+                    <h3>V8 Interceptor</h3>
+                    <div class="quick-spec">1973 • 600 HP • Blower</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(7)" data-search="KITT Knight Rider Pontiac 1982">
+                <div class="card-price">$120,000</div>
+                <img src="https://static0.hotcarsimages.com/wordpress/wp-content/uploads/2021/11/KITT---Front-Quarter-View.jpg">
+                <div class="card-content">
+                    <div class="movie-tag">Knight Rider</div>
+                    <h3>K.I.T.T.</h3>
+                    <div class="quick-spec">1982 • AI • Turbine</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(8)" data-search="Aston Martin DB5 James Bond 007 1964">
+                <div class="card-price">$6,400,000</div>
+                <img src="https://www.theglobeandmail.com/resizer/v2/CWCW4UUSA5HJTBJUVVVKGASQZY?auth=c3608e80febf9317a1a72a5eb3f07c687745f93d664ed65ee4891fd00e096f45&width=1200&quality=80">
+                <div class="card-content">
+                    <div class="movie-tag">James Bond</div>
+                    <h3>Aston Martin DB5</h3>
+                    <div class="quick-spec">1964 • 282 HP • Gadgets</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(9)" data-search="Tumbler Batmobile Batman Dark Knight 2008">
+                <div class="card-price">$3,000,000</div>
+                <img src="https://media.architecturaldigest.com/photos/6722a04a9a6e29e87e3ff006/16:9/w_1920,c_limit/DK-02991.jpg">
+                <div class="card-content">
+                    <div class="movie-tag">The Dark Knight</div>
+                    <h3>The Tumbler</h3>
+                    <div class="quick-spec">2008 • 500 HP • Stealth</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(10)" data-search="Lotus Esprit Submarine Bond 1976">
+                <div class="card-price">$900,000</div>
+                <img src="https://www.slashgear.com/img/gallery/8-things-you-never-knew-about-james-bonds-iconic-1976-lotus-esprit-series-i/intro-1731342716.jpg">
+                <div class="card-content">
+                    <div class="movie-tag">James Bond</div>
+                    <h3>Lotus Submarine</h3>
+                    <div class="quick-spec">1976 • Amphibious • White</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(11)" data-search="Mustang Bullitt 1968 Steve McQueen">
+                <div class="card-price">$3,700,000</div>
+                <img src="https://static0.moviewebimages.com/wordpress/wp-content/uploads/article/YrFUxd5U9uJtvQoXiJuqThyNJ89bbU.jpg">
+                <div class="card-content">
+                    <div class="movie-tag">Bullitt</div>
+                    <h3>Mustang GT 390</h3>
+                    <div class="quick-spec">1968 • 325 HP • Green</div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(12)" data-search="DeLorean Back to the Future 1981">
+                <div class="card-price">$55,000</div>
+                <img src="https://starcarhire.co.uk/assets/vehicleimages/190252C7-7263-1211-D33E-44A9AE47AF76_back_to_the_future_car_hire.jpg">
+                <div class="card-content">
+                    <div class="movie-tag">Back to the Future</div>
+                    <h3>DeLorean DMC-12</h3>
+                    <div class="quick-spec">1981 • Time Machine</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- EXPANDED DETAIL VIEW -->
+    <div class="container hidden" id="detail-view">
+        <div class="detail-page">
+            <div class="detail-img-side">
+                <img id="d-img" class="detail-img">
+                <div id="d-fact-box" style="margin-top: 25px; background: #111; padding: 20px; border-radius: 12px; border: 1px solid var(--primary);">
+                    <h4 style="color: var(--primary); margin-bottom: 8px;">🎬 Cinema Fact</h4>
+                    <p id="d-fact" style="font-size: 0.95rem; line-height: 1.5; color: #eee;"></p>
+                </div>
+            </div>
+
+            <div class="detail-info-side">
+                <div id="d-movie" style="color: var(--primary); font-weight: 800; font-size: 1.1rem;"></div>
+                <h1 id="d-name" style="font-size: 3.5rem; line-height: 1;"></h1>
+                <div id="d-price" class="price-hero"></div>
+                
+                <p id="d-desc" class="desc-long"></p>
+
+                <h3 class="specs-section-title">Technical Specs</h3>
+                <div id="d-specs" class="specs-grid"></div>
+
+                <div class="equipment-list">
+                    <h4>Cinema Equipment & Features</h4>
+                    <ul id="d-equip"></ul>
+                </div>
+
+                <button class="btn-back" onclick="goHome()">RETURN TO GALLERY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <div class="logo">TOP<span>-CAR</span></div>
+                <p>The world's premier dealership for legendary cinema history. We source, restore, and deliver the cars you've only seen on the big screen.</p>
+               <div class="social-icons">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/nika__megrelishvili/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/nika.megrelishvili.507" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/@Saechvo" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+</div>
+            </div>
+            <div class="footer-section">
+    <h4>Inventory</h4>
+    <p><a href="#"> Icons</a></p>
+    <p><a href="#"> Gallery </a></p>
+    <p><a href="#">Muscle & Stunt Cars</a></p>
+    <p><a href="#">Recent Sales</a></p>
+</div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot"></i>  ILIA STATE UNIVERSITY</p>
+                <p><i class="fa-solid fa-phone"></i>  551 10 36 11</p>
+                <p><i class="fa-solid fa-envelope"></i>  nikoloz.megrelishvili.1@iliauni.edu.ge</p>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            &copy; 2024 TOP-CAR Automotive Gallery. All vehicle trademarks are property of their respective owners. <br> Shipping available worldwide in climate-controlled transport.
+        </div>
+    </footer>
+
+   <script src="js/script.js"></script>
+</body>
+</html>
